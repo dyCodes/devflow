@@ -1,6 +1,6 @@
 ---
 name: devflow-plan
-description: Create, critique, or compare implementation plans against the current repository. Use before coding, especially when checking an existing plan for unsupported assumptions, stale references, omissions, or avoidable complexity. Do not use to write production code, review a finished diff, or author tracker tickets.
+description: Create, critique, or compare implementation plans and approaches against the current repository. Use before coding, especially when checking an existing plan for unsupported assumptions, stale references, omissions, or avoidable complexity. Do not use to write production code, review a finished diff, or author tracker tickets.
 license: MIT
 ---
 

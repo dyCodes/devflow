@@ -40,9 +40,7 @@ Skills can also be copied manually into any host's skills directory with zero ex
 |---|---|
 | Core validation | Validate **Review**, **Explain**, **Plan**, and **Handoff** on real development tasks. **Simplify** is an early candidate alongside them. |
 | Extended validation | Validate the remaining shipped skills: **Ticket** (tracker-ready tickets and vertical slicing), **Test** (behavior verification and regression coverage), **Ship** (delivery scope, validation summary, and PR prep), and **Learn** (guided onboarding paths with exercises and local progress). |
-| Future exploration | Reusable **Codebase Knowledge** and a local **Codebase Guide** (only if demonstrated demand warrants them). |
-
-Any persistent learning or knowledge layer should refresh against the repository and preserve human corrections, notes, and progress.
+| Future exploration | Reusable **Codebase Knowledge** and a local **Codebase Guide** (only if demonstrated demand warrants them; any persistent layer should refresh against the repository and preserve human notes and progress). |
 
 ## Status and success criteria
 

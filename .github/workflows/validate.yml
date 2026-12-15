@@ -50,6 +50,9 @@ jobs:
               for line in lines[1:end_idx]:
                   if not line.strip() or line.lstrip().startswith("#"):
                       continue
+                  if line[0].isspace():
+                      # Allow nested YAML mappings (e.g., metadata: subkeys)
+                      continue
                   if ":" not in line:
                       errors.append(f"{skill_file}: invalid frontmatter line: {line!r}")
                       continue
@@ -97,6 +100,15 @@ jobs:
                   resolved = (md.parent / rel_path).resolve()
                   if not resolved.exists():
                       errors.append(f"{md}: broken relative link -> {target}")
+
+          readme_text = (root / "README.md").read_text(encoding="utf-8")
+          evals_text = (root / "evals/README.md").read_text(encoding="utf-8")
+          for sdir in skill_dirs:
+              rel_skill = f"skills/{sdir.name}/SKILL.md"
+              if rel_skill not in readme_text:
+                  errors.append(f"README.md: missing link to {rel_skill}")
+              if sdir.name not in evals_text:
+                  errors.append(f"evals/README.md: missing trigger/eval coverage for {sdir.name}")
 
           if errors:
               for err in errors:

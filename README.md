@@ -14,7 +14,7 @@ npx skills@latest add dyCodes/devflow
 
 The installer detects your coding agents and prompts you to choose:
 - **Which skills to install** — start with the four core skills (`devflow-review`, `devflow-explain`, `devflow-plan`, `devflow-handoff`), or install all nine.
-- **Which agents to target** — works with Cursor, Antigravity, Claude Code, Codex, GitHub Copilot, Windsurf, and other [Agent Skills](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)-compatible tools.
+- **Which agents to target** — works with Cursor, Antigravity, Claude Code, Codex, GitHub Copilot, Windsurf, and other [Agent Skills](https://agentskills.io)-compatible tools.
 - **Scope** — project-level (shared with your team) or global (`-g`, available across all your repositories).
 
 Install a single skill directly if you only want one:
@@ -53,17 +53,19 @@ Paths and commands follow the [skills CLI reference](https://github.com/vercel-l
 
 ## Skills
 
-| Skill | Use it to |
-|---|---|
-| [Review](skills/devflow-review/SKILL.md) | Find evidence-backed defects and check conformance to requirements. |
-| [Explain](skills/devflow-explain/SKILL.md) | Trace how code behaves or what changed, with source links and key tradeoffs. |
-| [Plan](skills/devflow-plan/SKILL.md) | Create, critique, or compare a plan against the current repo. |
-| [Handoff](skills/devflow-handoff/SKILL.md) | Transfer context or turn an agreed plan into one portable implementation prompt. |
-| [Ticket](skills/devflow-ticket/SKILL.md) | Write a tracker-ready Feature, Bug, or Spike ticket, or slice a plan into vertical-slice tickets. |
-| [Simplify](skills/devflow-simplify/SKILL.md) | Reduce complexity while preserving required behavior. |
-| [Test](skills/devflow-test/SKILL.md) | Verify expected behavior and add focused regression coverage. |
-| [Ship](skills/devflow-ship/SKILL.md) | Check delivery scope, validation, and risks before preparing a commit or PR. |
-| [Learn](skills/devflow-learn/SKILL.md) | Work through a guided path with exercises and optional saved progress. |
+Typical loop: **Explain / Learn** → **Plan** → **Ticket** → *build* → **Simplify** → **Test** → **Review** → **Ship** → **Handoff**. Every skill works independently.
+
+| Skill | Tier | Use it to |
+|---|---|---|
+| [Review](skills/devflow-review/SKILL.md) | Core | Find evidence-backed defects and check conformance to requirements. |
+| [Explain](skills/devflow-explain/SKILL.md) | Core | Trace how code behaves or what changed, with source links and key tradeoffs. |
+| [Plan](skills/devflow-plan/SKILL.md) | Core | Create, critique, or compare a plan against the current repo. |
+| [Handoff](skills/devflow-handoff/SKILL.md) | Core | Transfer context or turn an agreed plan into one portable implementation prompt. |
+| [Ticket](skills/devflow-ticket/SKILL.md) | Extended | Write a tracker-ready Feature, Bug, or Spike ticket, or slice a plan into vertical-slice tickets. |
+| [Simplify](skills/devflow-simplify/SKILL.md) | Extended | Reduce complexity while preserving required behavior. |
+| [Test](skills/devflow-test/SKILL.md) | Extended | Verify expected behavior and add focused regression coverage. |
+| [Ship](skills/devflow-ship/SKILL.md) | Extended | Check delivery scope, validation, and risks before preparing a commit or PR. |
+| [Learn](skills/devflow-learn/SKILL.md) | Extended | Work through a guided path with exercises and optional saved progress. |
 
 ## Repository
 

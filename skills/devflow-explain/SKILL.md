@@ -1,6 +1,6 @@
 ---
 name: devflow-explain
-description: Explain how code, a feature, an architecture path, or a diff works using verified source references. Use when asked to trace behavior, follow a request/data flow, or understand what changed. Do not use to run a formal defect review, refactor code, or plan implementation.
+description: Explain how code, a feature, an architecture path, or a diff works using verified source references. Use when asked to walk through how code works, trace a request/data flow, or understand what changed. Do not use to run a formal defect review, refactor code, or plan implementation.
 license: MIT
 ---
 
