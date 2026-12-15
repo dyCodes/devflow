@@ -1,6 +1,7 @@
 ---
 name: devflow-handoff
 description: Transfer development context to another agent, person, or session. Use for a source-linked status handoff or use plan mode to turn an agreed implementation plan into one self-contained prompt for a fresh agent. Do not use to execute the plan, commit changes, or author tracker tickets.
+license: MIT
 ---
 
 # Hand work off

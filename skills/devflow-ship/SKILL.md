@@ -1,6 +1,7 @@
 ---
 name: devflow-ship
 description: Prepare review-ready software delivery by checking the final diff, validation, release notes, and residual risks. Use for a pre-merge audit, commit or PR preparation, or explicitly authorized delivery actions. Do not use for deep code review, refactoring, or production deployment.
+license: MIT
 ---
 
 # Prepare a change for delivery

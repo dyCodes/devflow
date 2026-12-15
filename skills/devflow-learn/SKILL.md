@@ -1,6 +1,7 @@
 ---
 name: devflow-learn
 description: Teach a repository or subsystem through progressive onboarding, guided lessons, diagrams, exercises, quizzes, and local learning progress. Use for structured study or refreshing an existing learning path. Do not use for a one-off diff explanation or to implement production changes.
+license: MIT
 ---
 
 # Learn a codebase

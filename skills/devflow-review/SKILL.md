@@ -1,6 +1,7 @@
 ---
 name: devflow-review
 description: Review an implementation, diff, or pull request for concrete defects and regressions. Use for correctness, regression, security, or readiness review, including conformance to requirements, architecture guidelines, or vendor specifications. Do not use to refactor style or execute commits or PRs.
+license: MIT
 ---
 
 # Review a change

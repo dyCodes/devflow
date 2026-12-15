@@ -74,3 +74,7 @@ Paths and commands follow the [skills CLI reference](https://github.com/vercel-l
 Website source lives in [dyCodes/devflow-web](https://github.com/dyCodes/devflow-web).
 
 See the [product direction](docs/product.md) and [release checks](evals/README.md).
+
+## Contributing & license
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for issue and PR guidelines, [CHANGELOG.md](CHANGELOG.md) for release history, and [LICENSE](LICENSE) (MIT).

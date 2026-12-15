@@ -1,6 +1,7 @@
 ---
 name: devflow-test
 description: Verify software behavior by running focused tests, reproducing ordinary functional failures, and adding valuable regression coverage when authorized. Use for acceptance checks, failing tests, or test quality and coverage review. Do not use to implement new features or perform a general code review.
+license: MIT
 ---
 
 # Verify behavior

@@ -1,6 +1,7 @@
 ---
 name: devflow-simplify
 description: Reduce unnecessary complexity in an implementation, diff, configuration, or test suite while preserving required behavior and compatibility. Use when asked to simplify, remove duplication, or trim avoidable abstractions. Do not use to add new features, alter external contracts, or perform a full defect review.
+license: MIT
 ---
 
 # Simplify an implementation

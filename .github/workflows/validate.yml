@@ -1,0 +1,107 @@
+name: Validate skills and docs
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate Agent Skills spec and relative links
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          root = Path(".")
+          errors = []
+
+          skills_dir = root / "skills"
+          skill_dirs = sorted(p for p in skills_dir.iterdir() if p.is_dir())
+          if not skill_dirs:
+              errors.append("No skill directories found under skills/")
+
+          name_re = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+
+          for sdir in skill_dirs:
+              skill_file = sdir / "SKILL.md"
+              if not skill_file.is_file():
+                  errors.append(f"{sdir}: missing SKILL.md")
+                  continue
+
+              text = skill_file.read_text(encoding="utf-8")
+              lines = text.splitlines()
+              if len(lines) < 3 or lines[0].strip() != "---":
+                  errors.append(f"{skill_file}: missing opening YAML frontmatter delimiter '---'")
+                  continue
+
+              try:
+                  end_idx = lines.index("---", 1)
+              except ValueError:
+                  errors.append(f"{skill_file}: missing closing YAML frontmatter delimiter '---'")
+                  continue
+
+              fm = {}
+              for line in lines[1:end_idx]:
+                  if not line.strip() or line.lstrip().startswith("#"):
+                      continue
+                  if ":" not in line:
+                      errors.append(f"{skill_file}: invalid frontmatter line: {line!r}")
+                      continue
+                  k, v = line.split(":", 1)
+                  fm[k.strip()] = v.strip().strip('"').strip("'")
+
+              name = fm.get("name", "")
+              desc = fm.get("description", "")
+              lic = fm.get("license", "")
+
+              if name != sdir.name:
+                  errors.append(f"{skill_file}: name {name!r} does not match directory {sdir.name!r}")
+              if not name_re.match(name) or len(name) > 64:
+                  errors.append(f"{skill_file}: invalid name {name!r}")
+              if not desc:
+                  errors.append(f"{skill_file}: missing description")
+              elif len(desc) > 1024:
+                  errors.append(f"{skill_file}: description exceeds 1024 chars ({len(desc)})")
+              if not lic:
+                  errors.append(f"{skill_file}: missing license field")
+
+              body = "\n".join(lines[end_idx + 1 :]).strip()
+              if not body:
+                  errors.append(f"{skill_file}: empty instruction body")
+
+          link_re = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+          md_files = (
+              [root / "README.md", root / "CONTRIBUTING.md", root / "CHANGELOG.md"]
+              + sorted((root / "docs").glob("*.md"))
+              + sorted((root / "evals").glob("*.md"))
+              + sorted(skills_dir.glob("*/SKILL.md"))
+          )
+
+          for md in md_files:
+              if not md.is_file():
+                  errors.append(f"Missing expected file: {md}")
+                  continue
+              content = md.read_text(encoding="utf-8")
+              for target in link_re.findall(content):
+                  if target.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  rel_path = target.split("#", 1)[0]
+                  if not rel_path:
+                      continue
+                  resolved = (md.parent / rel_path).resolve()
+                  if not resolved.exists():
+                      errors.append(f"{md}: broken relative link -> {target}")
+
+          if errors:
+              for err in errors:
+                  print(f"ERROR: {err}", file=sys.stderr)
+              sys.exit(1)
+
+          print(f"OK: validated {len(skill_dirs)} skills and {len(md_files)} markdown files.")
+          PY

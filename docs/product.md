@@ -11,9 +11,9 @@ Coding agents can generate a plan, explain a diff, or summarize a session. The q
 - **Understand.** Explain features, architecture, and request or data flows with references to the code. Over time, help developers learn unfamiliar systems through guided exercises and up-to-date materials.
 - **Develop.** Make implementation plans checkable, simplify changes, review behavior against requirements, establish verification evidence, prepare delivery, and transfer context. Developers and their coding agents carry out the implementation.
 
-## First release
+## Core skills
 
-The first release is scoped to four skills. Each skill can be used independently, including with plans and artifacts created outside DevFlow.
+All nine skills ship in the repository today and can be used independently, including with plans and artifacts created outside DevFlow. Four core skills are the recommended starting set and the first validation priority:
 
 | Skill | What it does |
 |---|---|
@@ -34,17 +34,15 @@ The [Quick start](../README.md#quick-start) uses a single interactive command (`
 
 Skills can also be copied manually into any host's skills directory with zero extra tooling. Public install links depend on a published release and documented host smoke tests.
 
-## Roadmap
+## Validation & roadmap
 
 | Stage | Scope |
 |---|---|
-| First | Validate Review, Explain, Plan, and Handoff on real development tasks. Simplify is a candidate for early validation. |
-| Next | **Ticket** turns raw context into tracker-ready Feature, Bug, or Spike tickets (or slices a plan into vertical slices). **Test** produces evidence for expected behavior and important failure paths. **Ship** verifies delivery scope, summarizes validation and open risks, and prepares review-ready changes. |
-| Later | **Learn** provides progressive onboarding paths, lessons, diagrams, exercises, quizzes, and local progress. |
+| Core validation | Validate **Review**, **Explain**, **Plan**, and **Handoff** on real development tasks. **Simplify** is an early candidate alongside them. |
+| Extended validation | Validate the remaining shipped skills: **Ticket** (tracker-ready tickets and vertical slicing), **Test** (behavior verification and regression coverage), **Ship** (delivery scope, validation summary, and PR prep), and **Learn** (guided onboarding paths with exercises and local progress). |
+| Future exploration | Reusable **Codebase Knowledge** and a local **Codebase Guide** (only if demonstrated demand warrants them). |
 
-**Simplify** removes unnecessary complexity within the requested scope and verifies behavior before and after. Its rollout depends on early validation.
-
-Reusable **Codebase Knowledge** would capture source-linked architecture, conventions, and key flows. The proposed local **Codebase Guide** would make that material browsable for onboarding and exploration. Both depend on demonstrated demand. Any persistent learning or knowledge layer should refresh against the repository and preserve human corrections, notes, and progress.
+Any persistent learning or knowledge layer should refresh against the repository and preserve human corrections, notes, and progress.
 
 ## Status and success criteria
 

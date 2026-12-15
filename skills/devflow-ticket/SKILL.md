@@ -1,6 +1,7 @@
 ---
 name: devflow-ticket
 description: Create a tracker-ready Feature, Bug, or Spike ticket from user-provided context, or use slice mode to break an agreed plan or spec into vertical-slice tickets. Use for Linear, Jira, or GitHub Issues. Do not use to invent unstated requirements, design implementation architecture, or publish to a tracker without authorization.
+license: MIT
 ---
 
 # Write a ticket
