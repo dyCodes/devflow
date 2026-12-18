@@ -6,7 +6,7 @@ labels: ""
 ---
 
 ## Skill
-<!-- e.g., devflow-review, devflow-plan, or trigger routing between two skills -->
+<!-- e.g., devflow-audit, devflow-challenge, or trigger routing between two skills -->
 
 ## Environment
 - **Host:** <!-- Cursor / Antigravity / Claude Code / Codex / Copilot / Windsurf -->

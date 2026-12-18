@@ -2,46 +2,37 @@
 
 **Understand the codebase. Build with clarity. Ship with confidence.**
 
-DevFlow is a skills toolkit for developers who already work with AI coding agents. It gives those agents reusable workflows for understanding unfamiliar code, checking plans and changes against the repository, and handing work over with enough context for someone else to continue.
+AI skills for software engineers. DevFlow is an open-source set of eleven engineering workflows for developers who work with AI coding agents. It gives existing agents repeatable workflows for understanding unfamiliar code, checking repo AI readiness, challenging ideas and plans, reproducing bugs before fixing, catching real regressions, and handing work over cleanly.
 
-Coding agents can generate a plan, explain a diff, or summarize a session. The quality of those outputs depends on what the agent investigates and what evidence it checks. DevFlow makes that work repeatable. A developer can trace a request, check an external implementation plan, review a diff against a requirement, or transfer an agreed plan to a fresh session using the same toolkit.
+Coding agents can already generate a plan, summarize a diff, or draft a PR. The difference is what they inspect and verify before answering. DevFlow packages senior engineering habits into short, single-file Markdown workflows that work in any repository and any Agent Skills-compatible editor.
 
-## Product pillars
+## Design principles
 
-- **Understand.** Explain features, architecture, and request or data flows with references to the code. Over time, help developers learn unfamiliar systems through guided exercises and up-to-date materials.
-- **Develop.** Make implementation plans checkable, simplify changes, review behavior against requirements, establish verification evidence, prepare delivery, and transfer context. Developers and their coding agents carry out the implementation.
+- **Work alongside native IDE commands, don't duplicate them.** Native `/plan` and `/review` are optimized to be fast and agreeable. DevFlow adds pre-build scrutiny (`/devflow-challenge`), read-only audits that separate bugs and missed requirements from style feedback (`/devflow-audit`), optional repo readiness checks (`/devflow-doctor`), and the workflows native IDEs skip (`explain`, `learn`, `ticket`, `debug`, `test`, `simplify`, `ship`, `handoff`).
+- **Zero setup, zero lock-in.** No init wizard, no required tracker config, no repo scaffolding, and no dependencies between skills. Every skill works standalone on code, diffs, or plans created anywhere.
+- **Single-file and lightweight.** Each `SKILL.md` is self-contained with no extra reference folders or hidden scripts, so agents never miss rules and humans can audit any skill in seconds.
+- **Evidence over guesses.** Skills inspect real callers, tests, contracts, and checks first, stay read-only unless approved, redact secrets, and state clearly what was not verified.
 
-## Core skills
+## The eleven skills
 
-All nine skills ship in the repository today and can be used independently, including with plans and artifacts created outside DevFlow. Four core skills are the recommended starting set and the first validation priority:
+All eleven skills ship today across three stages of engineering work:
 
-| Skill | What it does |
-|---|---|
-| [Review](../skills/devflow-review/SKILL.md) | Inspect an implementation, diff, or PR. Prioritize actionable findings with a source location, triggering condition, impact, and focused fix. Review is read-only by default. |
-| [Explain](../skills/devflow-explain/SKILL.md) | Trace features, architecture, request or data flows, and changes through actual files and lines, surfacing context and key design tradeoffs. |
-| [Plan](../skills/devflow-plan/SKILL.md) | Create or challenge an implementation plan against relevant code, tests, contracts, and repo conventions. Surface assumptions and risks, then define the smallest complete approach and observable acceptance criteria. |
-| [Handoff](../skills/devflow-handoff/SKILL.md) | Transfer the objective, decisions, progress, verification, blockers, and next steps to another developer, agent, or session. Its `plan` mode turns the complete agreed plan into one copy-ready implementation prompt that a fresh agent can use independently. |
-
-Review owns specification and integration conformance. The intended workflow checks implementation against authoritative requirements or vendor docs, including relevant API coverage, authentication, payloads, webhooks, state transitions, retries, and failure handling. It reports what is verified, missing, partial, incorrect, unverified, or out of scope. The Review skill includes this workflow. Host behavior and output quality still need validation.
+| Stage | Skills | Purpose |
+|---|---|---|
+| **01. Understand & Prepare** | [Explain](../skills/devflow-explain/SKILL.md), [Learn](../skills/devflow-learn/SKILL.md), [Challenge](../skills/devflow-challenge/SKILL.md), [Doctor](../skills/devflow-doctor/SKILL.md) | Walk through code or diffs in plain English; learn unfamiliar repos with exercises; pressure-test ideas or native `/plan` outputs; audit codebase architecture health, guardrails, and `AGENTS.md` hygiene. |
+| **02. Scope, Debug & Verify** | [Ticket](../skills/devflow-ticket/SKILL.md), [Debug](../skills/devflow-debug/SKILL.md), [Test](../skills/devflow-test/SKILL.md), [Simplify](../skills/devflow-simplify/SKILL.md) | Write clean tickets or small end-to-end slices; reproduce bugs with a failing check before guessing; test real user/caller behavior; trim duplicate code and wrappers with before/after checks. |
+| **03. Audit, Ship & Handoff** | [Audit](../skills/devflow-audit/SKILL.md), [Ship](../skills/devflow-ship/SKILL.md), [Handoff](../skills/devflow-handoff/SKILL.md) | Separate real bugs and missed requirements from code-style feedback; verify branch scope and draft clear PRs with rollback risk; pass timestamped context or portable plan prompts. |
 
 ## How it works
 
-A developer uses the relevant skill in their coding agent. The host agent investigates the current repository as needed, follows project conventions and user permissions, and produces a scoped result with references and any limits on verification. Skills require no shared initialization, DevFlow account, backend, repository index, CLI, or viewer. The host still handles model inference and data handling. DevFlow is designed for local-first, model-agnostic, open-source use.
+A developer runs the skill in their coding agent. The host agent inspects the repo as needed, follows project conventions and user permissions, and returns a scoped result with `file:line` references and clear verification limits. DevFlow requires no account, backend, index, CLI, or custom viewer; the host handles model inference and data handling.
 
 ## Installation and distribution
 
-The [Quick start](../README.md#quick-start) uses a single interactive command (`npx skills@latest add dyCodes/devflow`) that detects compatible coding agents (Cursor, Antigravity, Claude Code, Codex, GitHub Copilot, Windsurf, and others) and lets the user choose which skills to install. Review, Explain, Plan, and Handoff are the recommended starting set, and any skill can be installed individually with `--skill`. Project installs let teams share a lockfile-pinned version, and global installs (`-g`) reuse skills across repositories.
+The [Quick start](../README.md#quick-start) uses one interactive command (`npx skills@latest add dyCodes/devflow`) that detects compatible coding agents (Cursor, Antigravity, Claude Code, Codex, GitHub Copilot, Windsurf, and others) and lets you install all eleven skills or pick individual skills via `--skill`. Project installs let teams share a `skills-lock.json`-pinned version, and global installs (`-g`) reuse skills across repos.
 
-Skills can also be copied manually into any host's skills directory with zero extra tooling. Public install links depend on a published release and documented host smoke tests.
+Skills can also be copied manually into any host's skills directory with zero extra tooling. Public install links and compatibility claims depend on live smoke tests recorded in [evals/README.md](../evals/README.md).
 
-## Validation & roadmap
+## Status and evaluation criteria
 
-| Stage | Scope |
-|---|---|
-| Core validation | Validate **Review**, **Explain**, **Plan**, and **Handoff** on real development tasks. **Simplify** is an early candidate alongside them. |
-| Extended validation | Validate the remaining shipped skills: **Ticket** (tracker-ready tickets and vertical slicing), **Test** (behavior verification and regression coverage), **Ship** (delivery scope, validation summary, and PR prep), and **Learn** (guided onboarding paths with exercises and local progress). |
-| Future exploration | Reusable **Codebase Knowledge** and a local **Codebase Guide** (only if demonstrated demand warrants them; any persistent layer should refresh against the repository and preserve human notes and progress). |
-
-## Status and success criteria
-
-The repository contains all nine instruction-only skills. Host invocation and repeatable benefits still need validation. Use the [evaluation cases](../evals/README.md) to compare the skills with strong plain prompts on equivalent tasks. Measure evidence accuracy, missed requirements, false positives, handoff completeness, and how much cleanup the developer has to do. Compatibility, adoption, and speed claims depend on observed results.
+The repository contains all eleven single-file skills. Host invocation and repeatable gains over plain prompts are tested using [evals/README.md](../evals/README.md): measuring evidence accuracy, missed requirements, false positives, trigger routing accuracy, handoff completeness, and developer cleanup time.

@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Validate Agent Skills spec and relative links
+      - name: Validate Agent Skills spec, links, and parity
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -27,6 +27,7 @@ jobs:
               errors.append("No skill directories found under skills/")
 
           name_re = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+          link_re = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 
           for sdir in skill_dirs:
               skill_file = sdir / "SKILL.md"
@@ -48,10 +49,7 @@ jobs:
 
               fm = {}
               for line in lines[1:end_idx]:
-                  if not line.strip() or line.lstrip().startswith("#"):
-                      continue
-                  if line[0].isspace():
-                      # Allow nested YAML mappings (e.g., metadata: subkeys)
+                  if not line.strip() or line.lstrip().startswith("#") or line[0].isspace():
                       continue
                   if ":" not in line:
                       errors.append(f"{skill_file}: invalid frontmatter line: {line!r}")
@@ -77,8 +75,9 @@ jobs:
               body = "\n".join(lines[end_idx + 1 :]).strip()
               if not body:
                   errors.append(f"{skill_file}: empty instruction body")
+              if len(lines) > 100:
+                  errors.append(f"{skill_file}: exceeds 100-line conciseness guardrail ({len(lines)} lines)")
 
-          link_re = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
           md_files = (
               [root / "README.md", root / "CONTRIBUTING.md", root / "CHANGELOG.md"]
               + sorted((root / "docs").glob("*.md"))
@@ -115,5 +114,5 @@ jobs:
                   print(f"ERROR: {err}", file=sys.stderr)
               sys.exit(1)
 
-          print(f"OK: validated {len(skill_dirs)} skills and {len(md_files)} markdown files.")
+          print(f"OK: validated {len(skill_dirs)} single-file skills, {len(md_files)} markdown files, and parity.")
           PY
