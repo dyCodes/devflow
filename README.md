@@ -94,8 +94,6 @@ Eleven independent workflows organized around how engineers work. Use any skill 
 - `evals/`: behavioral checks, routing checks, and installation smoke tests
 - `docs/`: product direction and design boundaries
 
-Website source lives in [dyCodes/devflow-web](https://github.com/dyCodes/devflow-web).
-
 See the [product direction](docs/product.md) and [release checks](evals/README.md).
 
 ## Contributing & license
